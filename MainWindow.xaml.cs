@@ -4501,8 +4501,42 @@ namespace KillerPDF
 
         private void Open_Click(object sender, RoutedEventArgs e)
         {
-            var dlg = new OpenFileDialog { Filter = "PDF files|*.pdf", Title = "Open PDF" };
-            if (dlg.ShowDialog() == true) OpenFile(dlg.FileName);
+            var dlg = new OpenFileDialog
+            {
+                Filter = "Desteklenen dosyalar|*.pdf;*.png;*.jpg;*.jpeg;*.tif;*.tiff|PDF dosyaları|*.pdf|Görsel dosyaları|*.png;*.jpg;*.jpeg;*.tif;*.tiff",
+                Title = "PDF veya görsel aç",
+                Multiselect = true
+            };
+            if (dlg.ShowDialog() != true) return;
+
+            var selectedFiles = dlg.FileNames.ToList();
+            if (selectedFiles.Count == 1 && IsPdfFile(selectedFiles[0]))
+            {
+                OpenFile(selectedFiles[0]);
+                return;
+            }
+
+            if (selectedFiles.All(IsImageFile))
+            {
+                CreatePdfFromImages(selectedFiles);
+                return;
+            }
+
+            if (selectedFiles.All(IsPdfFile))
+            {
+                KillerDialog.Show(this,
+                    "Açmak için tek PDF seçin. Birden fazla PDF için PDF birleştir aracını kullanın.",
+                    "HukukçuPDF",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            KillerDialog.Show(this,
+                "PDF ve görsel dosyalarını aynı anda seçmeyin.",
+                "HukukçuPDF",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
         }
 
         private void Merge_Click(object sender, RoutedEventArgs e)
@@ -4907,6 +4941,326 @@ namespace KillerPDF
                 KillerDialog.Show(this, $"Kaydetme başarısız:\n{ex.Message}", "HukukçuPDF", MessageBoxButton.OK, MessageBoxImage.Error); // TR:
             }
         }
+
+        private void ExportImages_Click(object sender, RoutedEventArgs e) // TR:
+        { // TR:
+            if (_doc is null || _currentFile is null) // TR:
+            { // TR:
+                KillerDialog.Show(this, "Önce bir PDF açın."); // TR:
+                return; // TR:
+            } // TR:
+ // TR:
+            var dlg = new SaveFileDialog // TR:
+            { // TR:
+                Filter = "PNG dosyası|*.png|JPEG dosyası|*.jpg|TIFF dosyası|*.tiff", // TR:
+                DefaultExt = ".png", // TR:
+                AddExtension = true, // TR:
+                FileName = System.IO.Path.GetFileNameWithoutExtension(_currentFile) + ".png", // TR:
+                Title = "PDF sayfalarını görsel olarak dışa aktar" // TR:
+            }; // TR:
+ // TR:
+            if (dlg.ShowDialog() != true) // TR:
+                return; // TR:
+ // TR:
+            var outputDirectory = System.IO.Path.GetDirectoryName(dlg.FileName); // TR:
+            var baseName = System.IO.Path.GetFileNameWithoutExtension(dlg.FileName); // TR:
+ // TR:
+            var isJpeg = dlg.FilterIndex == 2; // TR:
+            var isTiff = dlg.FilterIndex == 3; // TR:
+ // TR:
+            var outputExtension = isJpeg ? ".jpg" : isTiff ? ".tiff" : ".png"; // TR:
+            var formatName = isJpeg ? "JPEG" : isTiff ? "TIFF" : "PNG"; // TR:
+ // TR:
+            if (string.IsNullOrWhiteSpace(outputDirectory)) // TR:
+            { // TR:
+                KillerDialog.Show(this, "Çıktı klasörü belirlenemedi."); // TR:
+                return; // TR:
+            } // TR:
+ // TR:
+            try // TR:
+            { // TR:
+                const int ExportMaxSize = 2480; // TR:
+                int pageCount = _doc.PageCount; // TR:
+                var outputPaths = new List<string>(); // TR:
+                for (int i = 0; i < pageCount; i++) // TR:
+                { // TR:
+                    outputPaths.Add(System.IO.Path.Combine( // TR:
+                        outputDirectory, // TR:
+                        $"{baseName}_{i + 1:000}{outputExtension}")); // TR:
+                } // TR:
+ // TR:
+                var existingFiles = outputPaths // TR:
+                    .Where(System.IO.File.Exists) // TR:
+                    .ToList(); // TR:
+ // TR:
+                if (existingFiles.Count > 0) // TR:
+                { // TR:
+                    var result = KillerDialog.Show(this, // TR:
+                        $"{existingFiles.Count} çıktı dosyası zaten var ve üzerine yazılacak.\nDevam edilsin mi?", // TR:
+                        "HukukçuPDF", // TR:
+                        MessageBoxButton.YesNo, // TR:
+                        MessageBoxImage.Warning); // TR:
+ // TR:
+                    if (result != MessageBoxResult.Yes) // TR:
+                    { // TR:
+                        SetStatus($"{formatName} dışa aktarımı iptal edildi."); // TR:
+                        return; // TR:
+                    } // TR:
+                } // TR:
+ // TR:
+                using var docReader = DocLib.Instance.GetDocReader( // TR:
+                    _currentFile, // TR:
+                    new PageDimensions(ExportMaxSize, ExportMaxSize)); // TR:
+ // TR:
+                for (int i = 0; i < pageCount; i++) // TR:
+                { // TR:
+                    SetStatus($"Sayfa {i + 1}/{pageCount} {formatName} olarak dışa aktarılıyor..."); // TR:
+ // TR:
+                    using var pageReader = docReader.GetPageReader(i); // TR:
+ // TR:
+                    int width = pageReader.GetPageWidth(); // TR:
+                    int height = pageReader.GetPageHeight(); // TR:
+                    var rawBytes = pageReader.GetImage(); // TR:
+ // TR:
+                    if (width <= 0 || height <= 0 || rawBytes is null || rawBytes.Length == 0) // TR:
+                        throw new InvalidOperationException($"Sayfa {i + 1} görüntüye dönüştürülemedi."); // TR:
+ // TR:
+                    var bitmap = new WriteableBitmap( // TR:
+                        width, // TR:
+                        height, // TR:
+                        96, // TR:
+                        96, // TR:
+                        PixelFormats.Bgra32, // TR:
+                        null); // TR:
+ // TR:
+                    bitmap.WritePixels( // TR:
+                        new Int32Rect(0, 0, width, height), // TR:
+                        rawBytes, // TR:
+                        width * 4, // TR:
+                        0); // TR:
+ // TR:
+                    var visual = new DrawingVisual(); // TR:
+                    using (var context = visual.RenderOpen()) // TR:
+                    { // TR:
+                        context.DrawRectangle(Brushes.White, null, new Rect(0, 0, width, height)); // TR:
+                        context.DrawImage(bitmap, new Rect(0, 0, width, height)); // TR:
+                    } // TR:
+ // TR:
+                    var whiteBitmap = new RenderTargetBitmap( // TR:
+                        width, // TR:
+                        height, // TR:
+                        96, // TR:
+                        96, // TR:
+                        PixelFormats.Pbgra32); // TR:
+ // TR:
+                    whiteBitmap.Render(visual); // TR:
+ // TR:
+                    var outputPath = outputPaths[i]; // TR:
+ // TR:
+                    BitmapEncoder encoder; // TR:
+ // TR:
+                    if (isJpeg) // TR:
+                    { // TR:
+                        encoder = new JpegBitmapEncoder // TR:
+                        { // TR:
+                            QualityLevel = 90 // TR:
+                        }; // TR:
+                    } // TR:
+                    else if (isTiff) // TR:
+                    { // TR:
+                        encoder = new TiffBitmapEncoder(); // TR:
+                    } // TR:
+                    else // TR:
+                    { // TR:
+                        encoder = new PngBitmapEncoder(); // TR:
+                    } // TR:
+ // TR:
+                    encoder.Frames.Add(BitmapFrame.Create(whiteBitmap)); // TR:
+ // TR:
+                    using var stream = new FileStream(outputPath, FileMode.Create, FileAccess.Write); // TR:
+                    encoder.Save(stream); // TR:
+                } // TR:
+ // TR:
+                SetStatus($"{pageCount} sayfa {formatName} olarak dışa aktarıldı."); // TR:
+ // TR:
+                KillerDialog.Show(this, // TR:
+                    $"{pageCount} sayfa {formatName} olarak dışa aktarıldı.", // TR:
+                    "HukukçuPDF", // TR:
+                    MessageBoxButton.OK, // TR:
+                    MessageBoxImage.Information); // TR:
+            } // TR:
+            catch (Exception ex) // TR:
+            { // TR:
+                KillerDialog.Show(this, // TR:
+                    $"Dışa aktarma başarısız:\n{ex.Message}", // TR:
+                    "HukukçuPDF", // TR:
+                    MessageBoxButton.OK, // TR:
+                    MessageBoxImage.Error); // TR:
+            } // TR:
+        } // TR:
+
+        private void ImagesToPdf_Click(object sender, RoutedEventArgs e) // TR:
+        { // TR:
+            var openDlg = new OpenFileDialog // TR:
+            { // TR:
+                Title = "PDF'e dönüştürülecek görselleri seç", // TR:
+                Filter = "Görsel dosyaları|*.png;*.jpg;*.jpeg;*.tif;*.tiff|Tüm dosyalar|*.*", // TR:
+                Multiselect = true // TR:
+            }; // TR:
+ // TR:
+            if (openDlg.ShowDialog() != true || openDlg.FileNames.Length == 0) // TR:
+                return; // TR:
+
+            CreatePdfFromImages(openDlg.FileNames); // TR:
+        } // TR:
+
+        private void CreatePdfFromImages(IEnumerable<string> imagePaths) // TR:
+        { // TR:
+            var selectedFiles = imagePaths.ToList(); // TR:
+            var unsupportedFiles = selectedFiles.Where(path => !IsImageFile(path)).ToList(); // TR:
+            if (unsupportedFiles.Count > 0) // TR:
+            { // TR:
+                KillerDialog.Show(this, // TR:
+                    "Sadece JPG, PNG veya TIFF görselleri seçin.", // TR:
+                    "HukukçuPDF", // TR:
+                    MessageBoxButton.OK, // TR:
+                    MessageBoxImage.Warning); // TR:
+                return; // TR:
+            } // TR:
+
+            var selectedImages = selectedFiles // TR:
+                .OrderBy(path => System.IO.Path.GetFileName(path), StringComparer.CurrentCultureIgnoreCase) // TR:
+                .ToList(); // TR:
+
+            if (selectedImages.Count == 0) // TR:
+                return; // TR:
+
+            var saveDlg = new SaveFileDialog // TR:
+            { // TR:
+                Title = "PDF olarak kaydet", // TR:
+                Filter = "PDF dosyası|*.pdf", // TR:
+                DefaultExt = ".pdf", // TR:
+                AddExtension = true, // TR:
+                FileName = selectedImages.Count == 1 // TR:
+                    ? System.IO.Path.GetFileNameWithoutExtension(selectedImages[0]) + ".pdf" // TR:
+                    : "gorseller.pdf" // TR:
+            }; // TR:
+ // TR:
+            if (saveDlg.ShowDialog() != true) // TR:
+                return; // TR:
+ // TR:
+            try // TR:
+            { // TR:
+                using var outDoc = new PdfDocument(); // TR:
+ // TR:
+                foreach (var imagePath in selectedImages) // TR:
+                { // TR:
+                    var decoder = BitmapDecoder.Create( // TR:
+                        new Uri(imagePath), // TR:
+                        BitmapCreateOptions.PreservePixelFormat, // TR:
+                        BitmapCacheOption.OnLoad); // TR:
+ // TR:
+                    foreach (var frame in decoder.Frames) // TR:
+                    { // TR:
+                        AddImageFrameToPdf(outDoc, frame); // TR:
+                    } // TR:
+                } // TR:
+ // TR:
+                outDoc.Save(saveDlg.FileName); // TR:
+ // TR:
+                SetStatus($"Görseller PDF olarak kaydedildi: {System.IO.Path.GetFileName(saveDlg.FileName)}"); // TR:
+ // TR:
+                KillerDialog.Show(this, // TR:
+                    "Görseller PDF olarak kaydedildi.", // TR:
+                    "HukukçuPDF", // TR:
+                    MessageBoxButton.OK, // TR:
+                    MessageBoxImage.Information); // TR:
+            } // TR:
+            catch (Exception ex) // TR:
+            { // TR:
+                KillerDialog.Show(this, // TR:
+                    $"Görseller PDF'e dönüştürülemedi:\n{ex.Message}", // TR:
+                    "HukukçuPDF", // TR:
+                    MessageBoxButton.OK, // TR:
+                    MessageBoxImage.Error); // TR:
+            } // TR:
+        } // TR:
+
+        private static bool IsPdfFile(string path) // TR:
+        { // TR:
+            return string.Equals(System.IO.Path.GetExtension(path), ".pdf", StringComparison.OrdinalIgnoreCase); // TR:
+        } // TR:
+
+        private static bool IsImageFile(string path) // TR:
+        { // TR:
+            var ext = System.IO.Path.GetExtension(path); // TR:
+            return string.Equals(ext, ".png", StringComparison.OrdinalIgnoreCase) // TR:
+                || string.Equals(ext, ".jpg", StringComparison.OrdinalIgnoreCase) // TR:
+                || string.Equals(ext, ".jpeg", StringComparison.OrdinalIgnoreCase) // TR:
+                || string.Equals(ext, ".tif", StringComparison.OrdinalIgnoreCase) // TR:
+                || string.Equals(ext, ".tiff", StringComparison.OrdinalIgnoreCase); // TR:
+        } // TR:
+
+        private static void AddImageFrameToPdf(PdfDocument outDoc, BitmapSource frame) // TR:
+        { // TR:
+            byte[] pngBytes; // TR:
+ // TR:
+            var visual = new DrawingVisual(); // TR:
+ // TR:
+            using (var context = visual.RenderOpen()) // TR:
+            { // TR:
+                context.DrawRectangle(Brushes.White, null, new Rect(0, 0, frame.PixelWidth, frame.PixelHeight)); // TR:
+                context.DrawImage(frame, new Rect(0, 0, frame.PixelWidth, frame.PixelHeight)); // TR:
+            } // TR:
+ // TR:
+            var whiteBitmap = new RenderTargetBitmap( // TR:
+                frame.PixelWidth, // TR:
+                frame.PixelHeight, // TR:
+                96, // TR:
+                96, // TR:
+                PixelFormats.Pbgra32); // TR:
+ // TR:
+            whiteBitmap.Render(visual); // TR:
+ // TR:
+            using (var ms = new MemoryStream()) // TR:
+            { // TR:
+                var encoder = new PngBitmapEncoder(); // TR:
+                encoder.Frames.Add(BitmapFrame.Create(whiteBitmap)); // TR:
+                encoder.Save(ms); // TR:
+                pngBytes = ms.ToArray(); // TR:
+            } // TR:
+ // TR:
+            var page = outDoc.AddPage(); // TR:
+ // TR:
+            bool landscape = frame.PixelWidth > frame.PixelHeight; // TR:
+ // TR:
+            if (landscape) // TR:
+            { // TR:
+                page.Width = XUnit.FromMillimeter(297); // TR:
+                page.Height = XUnit.FromMillimeter(210); // TR:
+            } // TR:
+            else // TR:
+            { // TR:
+                page.Width = XUnit.FromMillimeter(210); // TR:
+                page.Height = XUnit.FromMillimeter(297); // TR:
+            } // TR:
+ // TR:
+            using var xImg = XImage.FromStream(() => new MemoryStream(pngBytes)); // TR:
+            using var gfx = XGraphics.FromPdfPage(page); // TR:
+ // TR:
+            gfx.DrawRectangle(XBrushes.White, 0, 0, page.Width.Point, page.Height.Point); // TR:
+ // TR:
+            double pageW = page.Width.Point; // TR:
+            double pageH = page.Height.Point; // TR:
+ // TR:
+            double scale = Math.Min(pageW / xImg.PixelWidth, pageH / xImg.PixelHeight); // TR:
+            double drawW = xImg.PixelWidth * scale; // TR:
+            double drawH = xImg.PixelHeight * scale; // TR:
+            double x = (pageW - drawW) / 2; // TR:
+            double y = (pageH - drawH) / 2; // TR:
+ // TR:
+            gfx.DrawImage(xImg, x, y, drawW, drawH); // TR:
+        } // TR:
 
         private void SaveFlattened_Click(object sender, RoutedEventArgs e)
         {

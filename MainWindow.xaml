@@ -519,6 +519,8 @@
                     <Button x:Name="SaveAsBtn" Content="&#xE74E;" Style="{StaticResource ToolbarButtonAccent}" Click="SaveAs_Click" ToolTip="Farklı kaydet (Ctrl+Shift+S)"/> <!-- // TR: -->
                     <Button Content="&#xE8B9;" Style="{StaticResource ToolbarButton}" Click="SaveFlattened_Click" ToolTip="Düzleştirilmiş PDF kaydet (tüm sayfaları rasterize eder, düzenlenemez)"/> <!-- // TR: -->
                     <Button Content="&#xE749;" Style="{StaticResource ToolbarButton}" Click="Print_Click" ToolTip="Yazdır (Ctrl+P)"/> <!-- // TR: -->
+                    <Button Content="&#xE8B5;" Style="{StaticResource ToolbarButton}" Click="ExportImages_Click" ToolTip="PDF'i görsel olarak dışa aktar"/> <!-- // TR: -->
+                    <Button Content="&#xE8B7;" Style="{StaticResource ToolbarButton}" Click="ImagesToPdf_Click" ToolTip="Görsellerden PDF oluştur"/> <!-- // TR: -->
                     <Rectangle Width="1" Fill="{StaticResource BorderDim}" Margin="4,6"/>
                     <!-- Page ops: Merge / Extract -->
                     <Button Content="&#xE710;" Style="{StaticResource ToolbarButton}" Click="Merge_Click" ToolTip="PDF birleştir"/> <!-- // TR: -->

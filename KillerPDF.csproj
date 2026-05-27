@@ -12,9 +12,9 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>HukukcuPDF</AssemblyName>
     <Product>HukukçuPDF</Product>
-    <Version>1.4.1</Version>
-    <AssemblyVersion>1.4.1.0</AssemblyVersion>
-    <FileVersion>1.4.1.0</FileVersion>
+    <Version>1.4.2</Version>
+    <AssemblyVersion>1.4.2.0</AssemblyVersion>
+    <FileVersion>1.4.2.0</FileVersion>
     <Company>ZekaiSuni</Company>
     <Authors>ZekaiSuni</Authors>
     <Description>Hukuk profesyonelleri için yerel, açık kaynak PDF görüntüleyici ve düzenleyici.</Description>
