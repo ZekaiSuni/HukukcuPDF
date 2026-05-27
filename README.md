@@ -11,6 +11,8 @@ https://github.com/SteveTheKiller/KillerPDF
 
 - PDFium üzerinden yüksek kaliteli render
 - Birden fazla PDF birleştirme ve seçili sayfaları ayırma, sürükle-bırak sayfa sıralama
+- PDF sayfalarını yüksek kalitede PNG, JPG veya TIFF görsellerine dönüştürme ve kaydetme
+- PNG, JPG veya TIFF formatındaki tek veya çoklu görselleri PDF'e dönüştürme (çoklu görselleri tek PDF'te birleştirme seçeneğiyle)
 - Orijinal belgeye uyumlu font eşleştirmesiyle satır içi metin düzenleme
 - Metin kutuları, serbest çizim ve ayarlanabilir renk, boyut ve opaklıkla vurgulama
 - Yeniden kullanılabilir imza çizme veya PNG/JPG/BMP görselini imza olarak içe aktarma, sayfaya tıklayarak yerleştirme
