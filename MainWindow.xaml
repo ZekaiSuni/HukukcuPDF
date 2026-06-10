@@ -4,19 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="HukukçuPDF" Height="700" Width="1000" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResizeWithGrip" Background="#333333"> <!-- // TR: -->
+        Title="HukukçuPDF" Height="700" Width="1000" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResizeWithGrip" Background="{StaticResource BgWindow}"> <!-- // TR: -->
 
     <Window.Resources>
-        <!-- Killer Tools dark/green theme -->
-        <SolidColorBrush x:Key="BgDark" Color="#0d1b2a"/> <!-- // TR: -->
-        <SolidColorBrush x:Key="BgPanel" Color="#132238"/> <!-- // TR: -->
-        <SolidColorBrush x:Key="BgHover" Color="#1a2e45"/> <!-- // TR: -->
-        <SolidColorBrush x:Key="BorderDim" Color="#1e3a5f"/> <!-- // TR: -->
-        <SolidColorBrush x:Key="AccentGreen" Color="#c9a227"/> <!-- // TR: -->
-        <SolidColorBrush x:Key="AccentGreenDim" Color="#2a1f05"/> <!-- // TR: -->
-        <SolidColorBrush x:Key="TextPrimary" Color="#f0f0f0"/> <!-- // TR: -->
-        <SolidColorBrush x:Key="TextSecondary" Color="#7a8fa6"/> <!-- // TR: -->
-        <SolidColorBrush x:Key="DangerRed" Color="#ef4444"/> <!-- // TR: -->
 
         <!-- Toolbar button -->
         <Style x:Key="ToolbarButton" TargetType="Button">
@@ -29,6 +19,7 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Width" Value="36"/>
             <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="1,0"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -53,7 +44,7 @@
             </Setter>
         </Style>
         <Style x:Key="ToolbarButtonAccent" TargetType="Button" BasedOn="{StaticResource ToolbarButton}">
-            <Setter Property="Foreground" Value="{StaticResource AccentGreen}"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentGold}"/>
         </Style>
         <Style x:Key="ToolbarButtonDanger" TargetType="Button" BasedOn="{StaticResource ToolbarButton}">
             <Setter Property="Foreground" Value="{StaticResource DangerRed}"/>
@@ -83,9 +74,9 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentGreenDim}"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentGreen}"/>
-                                <Setter Property="Foreground" Value="{StaticResource AccentGreen}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentGoldDim}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentGold}"/>
+                                <Setter Property="Foreground" Value="{StaticResource AccentGold}"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="{StaticResource BgHover}"/>
@@ -141,7 +132,7 @@
             </Setter>
         </Style>
 
-        <!-- Thin green scrollbar -->
+        <!-- Thin scrollbar (gold accent) -->
         <Style TargetType="ScrollBar">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Width" Value="6"/>
@@ -159,12 +150,12 @@
                                                     <Setter.Value>
                                                         <ControlTemplate TargetType="Thumb">
                                                             <Border x:Name="thumbBorder"
-                                                                    Background="#551ea54c"
+                                                                    Background="{StaticResource AccentGoldGlass}"
                                                                     CornerRadius="3"
                                                                     Margin="1,0"/>
                                                             <ControlTemplate.Triggers>
                                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                                    <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource AccentGreen}"/>
+                                                                    <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource AccentGold}"/>
                                                                 </Trigger>
                                                             </ControlTemplate.Triggers>
                                                         </ControlTemplate>
@@ -273,7 +264,7 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
             <Setter Property="Padding" Value="8,5"/>
-            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -286,12 +277,12 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsHighlighted" Value="True">
-                                <Setter TargetName="ItemBd" Property="Background" Value="{StaticResource AccentGreenDim}"/>
-                                <Setter Property="Foreground" Value="{StaticResource AccentGreen}"/>
+                                <Setter TargetName="ItemBd" Property="Background" Value="{StaticResource AccentGoldDim}"/>
+                                <Setter Property="Foreground" Value="{StaticResource AccentGold}"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="ItemBd" Property="Background" Value="{StaticResource AccentGreenDim}"/>
-                                <Setter Property="Foreground" Value="{StaticResource AccentGreen}"/>
+                                <Setter TargetName="ItemBd" Property="Background" Value="{StaticResource AccentGoldDim}"/>
+                                <Setter Property="Foreground" Value="{StaticResource AccentGold}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -306,7 +297,7 @@
             <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
             <Setter Property="BorderBrush" Value="{StaticResource BorderDim}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="ItemContainerStyle" Value="{StaticResource DarkComboItem}"/>
@@ -341,15 +332,15 @@
                                              Background="Transparent"
                                              BorderThickness="0"
                                              Foreground="{StaticResource TextPrimary}"
-                                             FontFamily="Consolas"
+                                             FontFamily="Segoe UI"
                                              FontSize="11"
                                              VerticalAlignment="Center"
                                              IsReadOnly="{TemplateBinding IsReadOnly}"
                                              Visibility="Hidden"
                                              Focusable="True"
-                                             SelectionBrush="{StaticResource AccentGreenDim}"
-                                             SelectionTextBrush="{StaticResource AccentGreen}"
-                                             CaretBrush="{StaticResource AccentGreen}"/>
+                                             SelectionBrush="{StaticResource AccentGoldDim}"
+                                             SelectionTextBrush="{StaticResource AccentGold}"
+                                             CaretBrush="{StaticResource AccentGold}"/>
                                     <!-- Chevron arrow -->
                                     <TextBlock Grid.Column="1"
                                                Text="&#xE70D;"
@@ -374,7 +365,7 @@
                                    PopupAnimation="Fade"
                                    Placement="Bottom">
                                 <Border Background="{StaticResource BgPanel}"
-                                        BorderBrush="{StaticResource AccentGreenDim}"
+                                        BorderBrush="{StaticResource AccentGoldDim}"
                                         BorderThickness="1"
                                         CornerRadius="3"
                                         Padding="2"
@@ -394,10 +385,10 @@
                                 <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentGreen}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentGold}"/>
                             </Trigger>
                             <Trigger Property="IsDropDownOpen" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentGreen}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentGold}"/>
                                 <Setter TargetName="Bd" Property="Background" Value="{StaticResource BgHover}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
@@ -411,10 +402,10 @@
 
         <!-- Page list styles -->
         <Style x:Key="PageListBox" TargetType="ListBox">
-            <Setter Property="Background" Value="#0a1520"/> <!-- // TR: -->
+            <Setter Property="Background" Value="{StaticResource BgDeepest}"/> <!-- // TR: -->
             <Setter Property="BorderBrush" Value="{StaticResource BorderDim}"/>
             <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
-            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
             <Setter Property="FontSize" Value="13"/>
         </Style>
         <Style TargetType="ListBoxItem">
@@ -428,6 +419,7 @@
                         <Border x:Name="Bd"
                                 Background="{TemplateBinding Background}"
                                 BorderThickness="0"
+                                CornerRadius="4"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalAlignment="Center"/>
@@ -437,16 +429,50 @@
                                 <Setter TargetName="Bd" Property="Background" Value="{StaticResource BgHover}"/>
                             </Trigger>
                             <!-- YENİ: // TR: seçili sayfa altın border + belirgin arka plan -->
-                            <Trigger Property="IsSelected" Value="True"> <!-- // TR: -->
-                                <Setter TargetName="Bd" Property="Background" Value="#1f2d1a"/> <!-- // TR: -->
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#c9a227"/> <!-- // TR: -->
-                                <Setter TargetName="Bd" Property="BorderThickness" Value="0,0,0,2"/> <!-- // TR: -->
-                                <Setter Property="Foreground" Value="#c9a227"/> <!-- // TR: -->
-                            </Trigger> <!-- // TR: -->
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentGoldDim}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentGold}"/>
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="1"/>
+                                <Setter Property="Foreground" Value="{StaticResource AccentGold}"/>
+                            </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+        </Style>
+
+        <!-- Bölüm etiketi: kısayol panelindeki altın eyebrow başlıklar (tek kaynak) -->
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource AccentGold}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Sidebar bölüm başlığı: TextSecondary eyebrow (SAYFALAR / SAYFA İŞLEMLERİ) -->
+        <Style x:Key="SidebarHeader" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Sidebar metin kutusu: ortak görünüm + altın odak/seçim -->
+        <Style x:Key="SidebarInput" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource BgPanel}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderDim}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="{StaticResource AccentGold}"/>
+            <Setter Property="SelectionBrush" Value="{StaticResource AccentGoldDim}"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AccentGold}"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
 
         <!-- General-purpose dark text button (use on non-icon buttons to bypass WPF default blue hover) -->
@@ -480,6 +506,75 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- Sidebar action buttons: primary (gold) + danger (red-on-hover) -->
+        <Style x:Key="SidebarPrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentGold}"/>
+            <Setter Property="Foreground" Value="{StaticResource BgDark}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentGoldHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SidebarDangerButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BgHover}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderDim}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource DangerDim}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource DangerRed}"/>
+                                <Setter Property="Foreground" Value="{StaticResource DangerRed}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <Grid>
@@ -491,13 +586,13 @@
         </Grid.RowDefinitions>
 
         <!-- Title bar -->
-        <Border Grid.Row="0" Background="#0a1520" BorderBrush="{StaticResource BorderDim}" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"> <!-- // TR: -->
+        <Border Grid.Row="0" Background="{StaticResource BgDeepest}" BorderBrush="{StaticResource BorderDim}" BorderThickness="0,0,0,1" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
             <Grid>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
                     <TextBlock Text="Hukukçu" FontFamily="Segoe UI" FontWeight="Bold" FontSize="16" Foreground="{StaticResource TextPrimary}"/> <!-- // TR: -->
-                    <TextBlock Text="PDF" FontFamily="Segoe UI" FontWeight="Bold" FontSize="16" Foreground="{StaticResource AccentGreen}"/> <!-- // TR: -->
+                    <TextBlock Text="PDF" FontFamily="Segoe UI" FontWeight="Bold" FontSize="16" Foreground="{StaticResource AccentGold}"/> <!-- // TR: -->
                     <TextBlock Text="" x:Name="FileNameLabel" VerticalAlignment="Center" Margin="16,0,0,0"
-                               Foreground="{StaticResource TextSecondary}" FontFamily="Consolas" FontSize="11"/>
+                               Foreground="{StaticResource TextSecondary}" FontFamily="Segoe UI" FontSize="11"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Content="&#x2015;" Click="MinimizeBtn_Click" Style="{StaticResource ChromeButton}"/>
@@ -508,7 +603,7 @@
         </Border>
 
         <!-- Toolbar -->
-        <Border Grid.Row="1" Background="#0a1520" BorderBrush="{StaticResource BorderDim}" BorderThickness="0,0,0,1" Padding="4,2"> <!-- // TR: -->
+        <Border Grid.Row="1" Background="{StaticResource BgDeepest}" BorderBrush="{StaticResource BorderDim}" BorderThickness="0,0,0,1" Padding="6,3"> <!-- // TR: -->
             <Grid>
                 <!-- File operations -->
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
@@ -587,23 +682,23 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Page list content (hidden when collapsed) -->
-                <Border x:Name="SidebarBorder" Grid.Column="0" Background="#0a1520" BorderBrush="{StaticResource BorderDim}" BorderThickness="0,0,0,0"> <!-- // TR: -->
+                <Border x:Name="SidebarBorder" Grid.Column="0" Background="{StaticResource BgDeepest}" BorderBrush="{StaticResource BorderDim}" BorderThickness="0,0,0,0"> <!-- // TR: -->
                     <DockPanel>
                         <!-- Sticky header — lives outside the ScrollViewer so it never scrolls away -->
                         <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="12,8,8,4">
-                            <TextBlock Text="SAYFALAR" DockPanel.Dock="Left" Foreground="{StaticResource TextSecondary}" FontFamily="Segoe UI" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/> <!-- // TR: -->
+                            <TextBlock Text="SAYFALAR" DockPanel.Dock="Left" Style="{StaticResource SidebarHeader}" VerticalAlignment="Center"/> <!-- // TR: -->
                             <TextBlock x:Name="PageTotalLabel" DockPanel.Dock="Right"
                                        Text="/ –" VerticalAlignment="Center"
-                                       FontFamily="Consolas" FontSize="11"
+                                       FontFamily="Segoe UI" FontSize="11"
                                        Foreground="{StaticResource TextSecondary}"
                                        Margin="2,0,0,0"/>
-                            <TextBox x:Name="PageJumpBox" DockPanel.Dock="Right" Width="30" Height="20" VerticalAlignment="Center" TextAlignment="Center" VerticalContentAlignment="Center" FontFamily="Consolas" FontSize="11" Background="{StaticResource BgPanel}" Foreground="{StaticResource TextPrimary}" BorderBrush="{StaticResource BorderDim}" BorderThickness="1" CaretBrush="{StaticResource AccentGreen}" SelectionBrush="{StaticResource AccentGreenDim}" IsEnabled="False" FocusVisualStyle="{x:Null}" KeyDown="PageJumpBox_KeyDown" GotFocus="PageJumpBox_GotFocus" ToolTip="Sayfaya git (Enter ile)" Margin="0,0,2,0"> <!-- // TR: -->
+                            <TextBox x:Name="PageJumpBox" DockPanel.Dock="Right" Width="30" Height="20" VerticalAlignment="Center" TextAlignment="Center" VerticalContentAlignment="Center" FontFamily="Segoe UI" FontSize="11" Background="{StaticResource BgPanel}" Foreground="{StaticResource TextPrimary}" BorderBrush="{StaticResource BorderDim}" BorderThickness="1" CaretBrush="{StaticResource AccentGold}" SelectionBrush="{StaticResource AccentGoldDim}" IsEnabled="False" FocusVisualStyle="{x:Null}" KeyDown="PageJumpBox_KeyDown" GotFocus="PageJumpBox_GotFocus" ToolTip="Sayfaya git (Enter ile)" Margin="0,0,2,0"> <!-- // TR: -->
                                     <TextBox.Style>
                                         <Style TargetType="TextBox">
                                             <Setter Property="BorderBrush" Value="{StaticResource BorderDim}"/>
                                             <Style.Triggers>
                                                 <Trigger Property="IsFocused" Value="True">
-                                                    <Setter Property="BorderBrush" Value="{StaticResource AccentGreen}"/>
+                                                    <Setter Property="BorderBrush" Value="{StaticResource AccentGold}"/>
                                                 </Trigger>
                                             </Style.Triggers>
                                         </Style>
@@ -611,28 +706,48 @@
                                 </TextBox>
                         </DockPanel>
                         <!-- SAYFA YÖNETİMİ PANELİ // TR: -->
-                        <Border DockPanel.Dock="Top" Background="#0a1520" BorderBrush="#1e3a5f" BorderThickness="0,0,0,1" Padding="8,10"> <!-- // TR: -->
+                        <Border DockPanel.Dock="Top" Background="{StaticResource BgDeepest}" BorderBrush="{StaticResource BorderDim}" BorderThickness="0,0,0,1" Padding="12,12"> <!-- // TR: -->
                             <StackPanel> <!-- // TR: -->
                                 <!-- Başlık --> <!-- // TR: -->
-                                <TextBlock Text="SAYFA İŞLEMLERİ" Foreground="#7a8fa6" FontFamily="Segoe UI" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,8"/> <!-- // TR: -->
+                                <TextBlock Text="SAYFA İŞLEMLERİ" Style="{StaticResource SidebarHeader}" Margin="0,0,0,10"/> <!-- // TR: -->
                                 <!-- Seçili sayfalarla işlemler --> <!-- // TR: -->
-                                <TextBlock Text="Seçili sayfalar:" Foreground="#7a8fa6" FontFamily="Segoe UI" FontSize="10" Margin="0,0,0,4"/> <!-- // TR: -->
-                                <Button Content="🗑 Seçilileri sil" x:Name="BtnDeleteSelected" Click="BtnDeleteSelected_Click" Height="28" Margin="0,0,0,4" Background="#1a2e45" Foreground="#f0f0f0" BorderBrush="#1e3a5f" BorderThickness="1" FontFamily="Segoe UI" FontSize="11" Cursor="Hand"/> <!-- // TR: -->
-                                <Button Content="📄 Seçilenlerden yeni PDF" x:Name="BtnExtractSelected" Click="BtnExtractSelected_Click" Height="28" Margin="0,0,0,10" Background="#1a2e45" Foreground="#c9a227" BorderBrush="#c9a227" BorderThickness="1" FontFamily="Segoe UI" FontSize="11" Cursor="Hand"/> <!-- // TR: -->
+                                <TextBlock Text="Seçili sayfalar:" Foreground="{StaticResource TextSecondary}" FontFamily="Segoe UI" FontSize="10" Margin="0,0,0,4"/> <!-- // TR: -->
+                                <Button x:Name="BtnDeleteSelected" Click="BtnDeleteSelected_Click" Height="28" Margin="0,0,0,4" Style="{StaticResource SidebarDangerButton}">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Text="&#xE8C6;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center" Margin="0,0,7,0"/>
+        <TextBlock Text="Seçilileri sil" VerticalAlignment="Center"/>
+    </StackPanel>
+</Button> <!-- // TR: -->
+                                <Button x:Name="BtnExtractSelected" Click="BtnExtractSelected_Click" Height="28" Margin="0,0,0,16" Style="{StaticResource SidebarPrimaryButton}">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Text="&#xE8B1;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center" Margin="0,0,7,0"/>
+        <TextBlock Text="Seçilenlerden yeni PDF" VerticalAlignment="Center"/>
+    </StackPanel>
+</Button> <!-- // TR: -->
                                 <!-- Sayfa aralığı ile işlemler --> <!-- // TR: -->
-                                <TextBlock Text="Sayfa aralığı:" Foreground="#7a8fa6" FontFamily="Segoe UI" FontSize="10" Margin="0,0,0,4"/> <!-- // TR: -->
+                                <TextBlock Text="Sayfa aralığı:" Foreground="{StaticResource TextSecondary}" FontFamily="Segoe UI" FontSize="10" Margin="0,0,0,4"/> <!-- // TR: -->
                                 <Grid Margin="0,0,0,4"> <!-- // TR: -->
                                     <Grid.ColumnDefinitions> <!-- // TR: -->
                                         <ColumnDefinition Width="*"/> <!-- // TR: -->
                                         <ColumnDefinition Width="Auto"/> <!-- // TR: -->
                                         <ColumnDefinition Width="*"/> <!-- // TR: -->
                                     </Grid.ColumnDefinitions> <!-- // TR: -->
-                                    <TextBox x:Name="RangeFrom" Grid.Column="0" Height="26" TextAlignment="Center" Background="#132238" Foreground="#f0f0f0" BorderBrush="#1e3a5f" BorderThickness="1" FontFamily="Consolas" FontSize="11" CaretBrush="#c9a227"/> <!-- // TR: -->
-                                    <TextBlock Grid.Column="1" Text="–" Foreground="#7a8fa6" VerticalAlignment="Center" Margin="6,0"/> <!-- // TR: -->
-                                    <TextBox x:Name="RangeTo" Grid.Column="2" Height="26" TextAlignment="Center" Background="#132238" Foreground="#f0f0f0" BorderBrush="#1e3a5f" BorderThickness="1" FontFamily="Consolas" FontSize="11" CaretBrush="#c9a227"/> <!-- // TR: -->
+                                    <TextBox x:Name="RangeFrom" Grid.Column="0" Height="26" Style="{StaticResource SidebarInput}"/> <!-- // TR: -->
+                                    <TextBlock Grid.Column="1" Text="–" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center" Margin="6,0"/> <!-- // TR: -->
+                                    <TextBox x:Name="RangeTo" Grid.Column="2" Height="26" Style="{StaticResource SidebarInput}"/> <!-- // TR: -->
                                 </Grid> <!-- // TR: -->
-                                <Button Content="🗑 Aralığı sil" x:Name="BtnDeleteRange" Click="BtnDeleteRange_Click" Height="28" Margin="0,0,0,4" Background="#1a2e45" Foreground="#f0f0f0" BorderBrush="#1e3a5f" BorderThickness="1" FontFamily="Segoe UI" FontSize="11" Cursor="Hand"/> <!-- // TR: -->
-                                <Button Content="📄 Aralıktan yeni PDF" x:Name="BtnExtractRange" Click="BtnExtractRange_Click" Height="28" Background="#1a2e45" Foreground="#c9a227" BorderBrush="#c9a227" BorderThickness="1" FontFamily="Segoe UI" FontSize="11" Cursor="Hand"/> <!-- // TR: -->
+                                <Button x:Name="BtnDeleteRange" Click="BtnDeleteRange_Click" Height="28" Margin="0,0,0,4" Style="{StaticResource SidebarDangerButton}">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Text="&#xE8C6;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center" Margin="0,0,7,0"/>
+        <TextBlock Text="Aralığı sil" VerticalAlignment="Center"/>
+    </StackPanel>
+</Button> <!-- // TR: -->
+                                <Button x:Name="BtnExtractRange" Click="BtnExtractRange_Click" Height="28" Style="{StaticResource SidebarPrimaryButton}">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Text="&#xE8B1;" FontFamily="Segoe MDL2 Assets" FontSize="12" VerticalAlignment="Center" Margin="0,0,7,0"/>
+        <TextBlock Text="Aralıktan yeni PDF" VerticalAlignment="Center"/>
+    </StackPanel>
+</Button> <!-- // TR: -->
                             </StackPanel> <!-- // TR: -->
                         </Border> <!-- // TR: -->
                         <!-- Scrollable page list -->
@@ -655,7 +770,7 @@
 
                 <!-- Toggle strip — always 24px wide, right edge of sidebar column -->
                 <Border Grid.Column="1"
-                        Background="#333333"
+                        Background="{StaticResource BgWindow}"
                         BorderBrush="{StaticResource BorderDim}"
                         BorderThickness="1,0,0,0">
                     <Button x:Name="SidebarToggleBtn"
@@ -722,7 +837,7 @@
         </Grid>
 
         <!-- Status bar -->
-        <Border Grid.Row="3" Background="#0a1520" BorderBrush="{StaticResource BorderDim}" BorderThickness="0,1,0,0"> <!-- // TR: -->
+        <Border Grid.Row="3" Background="{StaticResource BgDeepest}" BorderBrush="{StaticResource BorderDim}" BorderThickness="0,1,0,0"> <!-- // TR: -->
             <Grid Margin="16,0">
                 <TextBlock x:Name="StatusText" Text="Hazır"
                            Foreground="{StaticResource TextSecondary}"
@@ -731,15 +846,15 @@
                 <StackPanel x:Name="PortableBadge" Orientation="Horizontal"
                             HorizontalAlignment="Center" VerticalAlignment="Center"
                             Visibility="Collapsed">
-                    <TextBlock Text="TAŞINABİLİR" Foreground="#555555"
-                               FontFamily="Consolas" FontSize="9"
+                    <TextBlock Text="TAŞINABİLİR" Foreground="{StaticResource TextMuted}"
+                               FontFamily="Segoe UI" FontSize="9"
                                VerticalAlignment="Center" Margin="0,0,8,0"/> <!-- // TR: -->
                     <Button x:Name="InstallBtn" Content="HukukçuPDF'i kur..."
                             Click="Install_Click"
                             FontFamily="Segoe UI" FontSize="10"
-                            Foreground="{StaticResource AccentGreen}"
+                            Foreground="{StaticResource AccentGold}"
                             Background="Transparent"
-                            BorderThickness="1" BorderBrush="#2a5a3a"
+                            BorderThickness="1" BorderBrush="#B08D26"
                             Padding="8,1" Cursor="Hand"
                             VerticalAlignment="Center"> <!-- // TR: -->
                         <Button.Template>
@@ -752,7 +867,7 @@
                                 </Border>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#1a3a28"/>
+                                        <Setter Property="Background" Value="#2a1f05"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -767,19 +882,19 @@
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <TextBlock Text="?"
-                                           Foreground="#555555"
-                                           FontFamily="Consolas" FontSize="10"
+                                           Foreground="{StaticResource TextMuted}"
+                                           FontFamily="Segoe UI" FontSize="10"
                                            VerticalAlignment="Center"/>
                             </ControlTemplate>
                         </Button.Template>
                     </Button>
                     <TextBlock x:Name="VersionLabel" Text="v1.4.1"
-                               Foreground="#6a6a6a" FontFamily="Consolas"
+                               Foreground="{StaticResource TextMuted}" FontFamily="Segoe UI"
                                FontSize="10" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <TextBlock FontSize="10" VerticalAlignment="Center"
-                               FontFamily="Consolas">
-                        <Run Text="&#x00A9; 2026 " Foreground="#6a6a6a"/>
-                        <Run Text="HukukçuApp" Foreground="#6a6a6a"/>
+                               FontFamily="Segoe UI">
+                        <Run Text="&#x00A9; 2026 " Foreground="{StaticResource TextMuted}"/>
+                        <Run Text="HukukçuApp" Foreground="{StaticResource TextMuted}"/>
                     </TextBlock>
                 </StackPanel>
             </Grid>
@@ -790,10 +905,10 @@
               Grid.RowSpan="4"
               Panel.ZIndex="10000"
               Visibility="Collapsed"
-              Background="#BB000000"
+              Background="{StaticResource OverlayScrim}"
               MouseLeftButtonDown="ShortcutOverlay_MouseLeftButtonDown">
-            <Border Background="#1e1e1e"
-                    BorderBrush="{StaticResource AccentGreen}"
+            <Border Background="{StaticResource BgOverlayCard}"
+                    BorderBrush="{StaticResource AccentGold}"
                     BorderThickness="1"
                     CornerRadius="6"
                     Padding="28,16,28,22"
@@ -803,7 +918,7 @@
                     MaxWidth="640"
                     MouseLeftButtonDown="ShortcutOverlayCard_MouseLeftButtonDown">
                 <StackPanel>
-                    <Grid Margin="0,0,0,12">
+                    <Grid Margin="0,0,0,10">
                         <TextBlock Text="Klavye Kısayolları" FontFamily="Segoe UI" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Left" VerticalAlignment="Center"/> <!-- // TR: -->
                         <Button Click="ShortcutOverlayClose_Click"
                                 HorizontalAlignment="Right" VerticalAlignment="Center"
@@ -830,6 +945,9 @@
                         </Button>
                     </Grid>
 
+                    <!-- Başlık ayracı -->
+                    <Border Height="1" Background="{StaticResource BorderDim}" Margin="0,0,0,12"/>
+
                     <!-- Column layout -->
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -840,35 +958,35 @@
 
                         <!-- Left column -->
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="DOSYA" Foreground="{StaticResource AccentGreen}" FontFamily="Consolas" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+O" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Aç" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+W" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Dosyayı kapat" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+N" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Yeni boş belge" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+S" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Kaydet" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+Shift+S" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Farklı kaydet" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,0"><TextBlock Text="Ctrl+P" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Yazdır" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <TextBlock Text="DOSYA" Style="{StaticResource SectionLabel}" Margin="0,0,0,6"/> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+O" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Aç" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+W" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Dosyayı kapat" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+N" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Yeni boş belge" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+S" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Kaydet" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+Shift+S" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Farklı kaydet" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,0"><TextBlock Text="Ctrl+P" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Yazdır" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
  
-                            <TextBlock Text="GEZİNME" Foreground="{StaticResource AccentGreen}" FontFamily="Consolas" FontSize="10" FontWeight="SemiBold" Margin="0,12,0,4"/> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="&#x2190; / &#x2192; veya &#x2191; / &#x2193;" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Önceki / sonraki sayfa" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+Scroll" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Yakınlaş / uzaklaş" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,0"><TextBlock Text="Orta fare tuşu ile sürükle" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Görünümü kaydır" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <TextBlock Text="GEZİNME" Style="{StaticResource SectionLabel}" Margin="0,16,0,6"/> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="&#x2190; / &#x2192; veya &#x2191; / &#x2193;" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Önceki / sonraki sayfa" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+Scroll" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Yakınlaş / uzaklaş" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,0"><TextBlock Text="Orta fare tuşu ile sürükle" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Görünümü kaydır" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
                         </StackPanel>
  
                         <!-- Right column -->
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="DÜZENLEME" Foreground="{StaticResource AccentGreen}" FontFamily="Consolas" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+Z" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Geri al" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Delete" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Seçili notu sil" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Enter / Escape" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Onayla / iptal et" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <TextBlock Text="DÜZENLEME" Style="{StaticResource SectionLabel}" Margin="0,0,0,6"/> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+Z" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Geri al" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Delete" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Seçili notu sil" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Enter / Escape" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Onayla / iptal et" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
  
-                            <TextBlock Text="ARA VE SEÇ" Foreground="{StaticResource AccentGreen}" FontFamily="Consolas" FontSize="10" FontWeight="SemiBold" Margin="0,12,0,4"/> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+F" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Bul / ara" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Enter / Shift+Enter" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Sonraki / önceki sonuç" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+A" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Sayfadaki tüm metni seç" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,0"><TextBlock Text="Ctrl+C" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Seçili metni kopyala" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <TextBlock Text="ARA VE SEÇ" Style="{StaticResource SectionLabel}" Margin="0,16,0,6"/> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+F" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Bul / ara" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Enter / Shift+Enter" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Sonraki / önceki sonuç" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,4"><TextBlock Text="Ctrl+A" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Sayfadaki tüm metni seç" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,0"><TextBlock Text="Ctrl+C" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Seçili metni kopyala" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel> <!-- // TR: -->
  
-                            <TextBlock Text="YARDIM" Foreground="{StaticResource AccentGreen}" FontFamily="Consolas" FontSize="10" FontWeight="SemiBold" Margin="0,12,0,4"/> <!-- // TR: -->
-                            <DockPanel Margin="0,0,0,0"><TextBlock Text="Ctrl+?" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Bu kısayol listesi" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel>
+                            <TextBlock Text="YARDIM" Style="{StaticResource SectionLabel}" Margin="0,16,0,6"/> <!-- // TR: -->
+                            <DockPanel Margin="0,0,0,0"><TextBlock Text="Ctrl+?" FontFamily="Segoe UI" FontSize="11" Foreground="{StaticResource TextSecondary}" Width="120"/><TextBlock Text="Bu kısayol listesi" FontSize="11" Foreground="{StaticResource TextPrimary}"/></DockPanel>
                         </StackPanel>
                     </Grid>
                 </StackPanel>

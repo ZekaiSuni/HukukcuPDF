@@ -663,7 +663,7 @@ namespace KillerPDF
                         {
                             Text = $"Page {i + 1}",
                             Foreground = (SolidColorBrush)FindResource("TextPrimary"),
-                            FontFamily = new FontFamily("Consolas"),
+                            FontFamily = new FontFamily("Segoe UI"),
                             FontSize = 13,
                             HorizontalAlignment = HorizontalAlignment.Center,
                             Margin = new Thickness(0, 20, 0, 20)
@@ -907,7 +907,7 @@ namespace KillerPDF
                     Background = Brushes.White,
                     Margin = new Thickness(0, 0, 12, 12),
                     BorderBrush = isActivePage
-                        ? (SolidColorBrush)FindResource("AccentGreen")
+                        ? (SolidColorBrush)FindResource("AccentGold")
                         : Brushes.Transparent, // TR:
                     BorderThickness = new Thickness(isActivePage ? 2 : 0), // TR:
                     Child = pageGrid
@@ -1288,8 +1288,8 @@ namespace KillerPDF
                 (_toolImageBtn, EditTool.Image),
                 (_toolCropBtn, EditTool.Crop)
             };
-            var green = (SolidColorBrush)FindResource("AccentGreen");
-            var greenDim = (SolidColorBrush)FindResource("AccentGreenDim");
+            var green = (SolidColorBrush)FindResource("AccentGold");
+            var greenDim = (SolidColorBrush)FindResource("AccentGoldDim");
             var text = (SolidColorBrush)FindResource("TextPrimary");
 
             foreach (var (btn, t) in map)
@@ -1391,7 +1391,7 @@ namespace KillerPDF
             var bar = new Border
             {
                 Background = new SolidColorBrush(Color.FromArgb(230, 30, 30, 30)),
-                BorderBrush = (SolidColorBrush)FindResource("AccentGreen"),
+                BorderBrush = (SolidColorBrush)FindResource("AccentGold"),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(4),
                 Padding = new Thickness(8, 6, 8, 6)
@@ -1412,9 +1412,9 @@ namespace KillerPDF
 
             var btnStyle = new Style(typeof(Button));
             btnStyle.Setters.Add(new Setter(Button.BackgroundProperty, new SolidColorBrush(Color.FromArgb(40, 74, 222, 128))));
-            btnStyle.Setters.Add(new Setter(Button.ForegroundProperty, (SolidColorBrush)FindResource("AccentGreen")));
+            btnStyle.Setters.Add(new Setter(Button.ForegroundProperty, (SolidColorBrush)FindResource("AccentGold")));
             btnStyle.Setters.Add(new Setter(Button.BorderThicknessProperty, new Thickness(1)));
-            btnStyle.Setters.Add(new Setter(Button.BorderBrushProperty, (SolidColorBrush)FindResource("AccentGreen")));
+            btnStyle.Setters.Add(new Setter(Button.BorderBrushProperty, (SolidColorBrush)FindResource("AccentGold")));
             btnStyle.Setters.Add(new Setter(Button.PaddingProperty, new Thickness(10, 4, 10, 4)));
             btnStyle.Setters.Add(new Setter(Button.MarginProperty, new Thickness(0, 0, 6, 0)));
             btnStyle.Setters.Add(new Setter(Button.CursorProperty, Cursors.Hand));
@@ -1497,7 +1497,7 @@ namespace KillerPDF
             const double hSize = 8;
             var tags    = new[] { "NW", "NE", "SE", "SW" };
             var cursors = new[] { Cursors.SizeNWSE, Cursors.SizeNESW, Cursors.SizeNWSE, Cursors.SizeNESW };
-            var green   = (SolidColorBrush)FindResource("AccentGreen");
+            var green   = (SolidColorBrush)FindResource("AccentGold");
 
             for (int i = 0; i < 4; i++)
             {
@@ -1680,7 +1680,7 @@ namespace KillerPDF
                     Width = 18, Height = 18,
                     Background = new SolidColorBrush(color),
                     BorderBrush = color == activeColor
-                        ? (SolidColorBrush)FindResource("AccentGreen")
+                        ? (SolidColorBrush)FindResource("AccentGold")
                         : new SolidColorBrush(Color.FromRgb(0x44, 0x44, 0x44)),
                     BorderThickness = new Thickness(color == activeColor ? 2 : 1),
                     CornerRadius = new CornerRadius(3),
@@ -1882,7 +1882,7 @@ namespace KillerPDF
                     Width = 18, Height = 18,
                     Background = new SolidColorBrush(c),
                     BorderBrush = (c.R == _textColor.R && c.G == _textColor.G && c.B == _textColor.B)
-                        ? (SolidColorBrush)FindResource("AccentGreen")
+                        ? (SolidColorBrush)FindResource("AccentGold")
                         : new SolidColorBrush(Color.FromRgb(0x44, 0x44, 0x44)),
                     BorderThickness = new Thickness(
                         (c.R == _textColor.R && c.G == _textColor.G && c.B == _textColor.B) ? 2 : 1),
@@ -2037,7 +2037,7 @@ namespace KillerPDF
                         SetStatus("İmzayı yerleştirmek için sayfaya tıklayın"); // TR:
                     };
                     item.MouseEnter += (s, e) =>
-                        ((Border)s!).BorderBrush = (SolidColorBrush)FindResource("AccentGreen");
+                        ((Border)s!).BorderBrush = (SolidColorBrush)FindResource("AccentGold");
                     item.MouseLeave += (s, e) =>
                         ((Border)s!).BorderBrush = new SolidColorBrush(Color.FromRgb(0x44, 0x44, 0x44));
 
@@ -2099,11 +2099,11 @@ namespace KillerPDF
             {
                 Content = "İmza Oluştur", // TR:
                 Style = (Style)FindResource("DarkButton"),
-                Background = (SolidColorBrush)FindResource("AccentGreenDim"),
-                Foreground = (SolidColorBrush)FindResource("AccentGreen"),
-                BorderBrush = (SolidColorBrush)FindResource("AccentGreenDim"),
+                Background = (SolidColorBrush)FindResource("AccentGoldDim"),
+                Foreground = (SolidColorBrush)FindResource("AccentGold"),
+                BorderBrush = (SolidColorBrush)FindResource("AccentGoldDim"),
                 BorderThickness = new Thickness(1),
-                FontFamily = new FontFamily("Consolas"),
+                FontFamily = new FontFamily("Segoe UI"),
                 FontSize = 12,
                 Padding = new Thickness(12, 6, 12, 6),
                 Margin = new Thickness(4),
@@ -2121,11 +2121,11 @@ namespace KillerPDF
             {
                 Content = "Görsel İçe Aktar", // TR:
                 Style = (Style)FindResource("DarkButton"),
-                Background = new SolidColorBrush(Color.FromRgb(0x1e, 0x3a, 0x2e)),
-                Foreground = (SolidColorBrush)FindResource("AccentGreen"),
-                BorderBrush = (SolidColorBrush)FindResource("AccentGreenDim"),
+                Background = new SolidColorBrush(Color.FromRgb(0x2a, 0x1f, 0x05)),
+                Foreground = (SolidColorBrush)FindResource("AccentGold"),
+                BorderBrush = (SolidColorBrush)FindResource("AccentGoldDim"),
                 BorderThickness = new Thickness(1),
-                FontFamily = new FontFamily("Consolas"),
+                FontFamily = new FontFamily("Segoe UI"),
                 FontSize = 12,
                 Padding = new Thickness(12, 6, 12, 6),
                 Margin = new Thickness(4, 2, 4, 4),
@@ -2217,7 +2217,7 @@ namespace KillerPDF
             var outerChrome = new Border
             {
                 Background      = new SolidColorBrush(Color.FromRgb(0x1a, 0x1a, 0x1a)),
-                BorderBrush     = new SolidColorBrush(Color.FromRgb(0x22, 0x54, 0x3d)),
+                BorderBrush     = new SolidColorBrush(Color.FromRgb(0x2a, 0x1f, 0x05)),
                 BorderThickness = new Thickness(1),
                 CornerRadius    = new CornerRadius(6)
             };
@@ -2237,10 +2237,10 @@ namespace KillerPDF
             var titleText = new TextBlock
             {
                 Text       = "İmza Oluştur", // TR:
-                Foreground = new SolidColorBrush(Color.FromRgb(0x4a, 0xde, 0x80)),
+                Foreground = new SolidColorBrush(Color.FromRgb(0xc9, 0xa2, 0x27)),
                 FontWeight = FontWeights.SemiBold,
                 FontSize   = 13,
-                FontFamily = new FontFamily("Consolas"),
+                FontFamily = new FontFamily("Segoe UI"),
                 VerticalAlignment = VerticalAlignment.Center
             };
             Grid.SetColumn(titleText, 0);
@@ -2362,7 +2362,7 @@ namespace KillerPDF
                 Foreground = new SolidColorBrush(Color.FromRgb(0xe0, 0xe0, 0xe0)),
                 BorderBrush = new SolidColorBrush(Color.FromRgb(0x44, 0x44, 0x44)),
                 BorderThickness = new Thickness(1),
-                FontFamily = new FontFamily("Consolas")
+                FontFamily = new FontFamily("Segoe UI")
             };
             clearBtn.Click += (s, e) =>
             {
@@ -2377,11 +2377,11 @@ namespace KillerPDF
                 Content = "İmzayı Kaydet", // TR:
                 Style = (Style)FindResource("DarkButton"),
                 Padding = new Thickness(16, 6, 16, 6),
-                Background = new SolidColorBrush(Color.FromRgb(0x22, 0x54, 0x3d)),
-                Foreground = new SolidColorBrush(Color.FromRgb(0x4a, 0xde, 0x80)),
-                BorderBrush = new SolidColorBrush(Color.FromRgb(0x4a, 0xde, 0x80)),
+                Background = new SolidColorBrush(Color.FromRgb(0x2a, 0x1f, 0x05)),
+                Foreground = new SolidColorBrush(Color.FromRgb(0xc9, 0xa2, 0x27)),
+                BorderBrush = new SolidColorBrush(Color.FromRgb(0xc9, 0xa2, 0x27)),
                 BorderThickness = new Thickness(1),
-                FontFamily = new FontFamily("Consolas"),
+                FontFamily = new FontFamily("Segoe UI"),
                 FontWeight = FontWeights.SemiBold
             };
             saveBtn.Click += (s, e) =>
@@ -2751,7 +2751,7 @@ namespace KillerPDF
                     _drawStart = pos;
                     _cropPreviewRect = new Rectangle
                     {
-                        Stroke = (SolidColorBrush)FindResource("AccentGreen"),
+                        Stroke = (SolidColorBrush)FindResource("AccentGold"),
                         StrokeThickness = 2,
                         StrokeDashArray = [5, 3],
                         Fill = new SolidColorBrush(Color.FromArgb(20, 74, 222, 128)),
@@ -3105,7 +3105,7 @@ namespace KillerPDF
             _selectedAnnotation = annot;
             _selectionBorder = new Border
             {
-                BorderBrush = (SolidColorBrush)FindResource("AccentGreen"),
+                BorderBrush = (SolidColorBrush)FindResource("AccentGold"),
                 BorderThickness = new Thickness(2),
                 Background = new SolidColorBrush(Color.FromArgb(20, 74, 222, 128)),
                 Width = bounds.Width + 8,
@@ -3123,7 +3123,7 @@ namespace KillerPDF
                 _resizeHandle = new Rectangle
                 {
                     Width = hSize, Height = hSize,
-                    Fill = (SolidColorBrush)FindResource("AccentGreen"),
+                    Fill = (SolidColorBrush)FindResource("AccentGold"),
                     Stroke = Brushes.White, StrokeThickness = 1,
                     Cursor = Cursors.SizeNWSE,
                     IsHitTestVisible = true
@@ -3345,7 +3345,7 @@ namespace KillerPDF
                     FontSize = 13,
                     Background = new SolidColorBrush(Color.FromRgb(0x2a, 0x2a, 0x2a)),
                     Foreground = new SolidColorBrush(Color.FromRgb(0xe0, 0xe0, 0xe0)),
-                    BorderBrush = (SolidColorBrush)FindResource("AccentGreen"),
+                    BorderBrush = (SolidColorBrush)FindResource("AccentGold"),
                     BorderThickness = new Thickness(1),
                     Padding = new Thickness(6, 2, 6, 2),
                     VerticalContentAlignment = VerticalAlignment.Center
@@ -3666,7 +3666,7 @@ namespace KillerPDF
                         Text = existingEdit.NewContent,
                         Background = new SolidColorBrush(Color.FromArgb(240, 255, 255, 255)),
                         Foreground = Brushes.Black,
-                        BorderBrush = (SolidColorBrush)FindResource("AccentGreen"),
+                        BorderBrush = (SolidColorBrush)FindResource("AccentGold"),
                         BorderThickness = new Thickness(2),
                         FontFamily = new FontFamily(existingEdit.FontName),
                         FontSize = Math.Max(existingEdit.FontSize, 10),
@@ -3811,7 +3811,7 @@ namespace KillerPDF
                     Text = lineText,
                     Background = new SolidColorBrush(Color.FromArgb(240, 255, 255, 255)),
                     Foreground = Brushes.Black,
-                    BorderBrush = (SolidColorBrush)FindResource("AccentGreen"),
+                    BorderBrush = (SolidColorBrush)FindResource("AccentGold"),
                     BorderThickness = new Thickness(2),
                     FontFamily = new FontFamily(fontName),
                     FontSize = Math.Max(canvasFontSize, 10),
@@ -3969,7 +3969,7 @@ namespace KillerPDF
             {
                 Background = new SolidColorBrush(Color.FromArgb(230, 255, 255, 255)),
                 Foreground = new SolidColorBrush(_textColor),
-                BorderBrush = (SolidColorBrush)FindResource("AccentGreen"),
+                BorderBrush = (SolidColorBrush)FindResource("AccentGold"),
                 BorderThickness = new Thickness(1),
                 FontFamily = new FontFamily("Segoe UI"),
                 FontSize = _textFontSize,
@@ -4410,7 +4410,7 @@ namespace KillerPDF
             {
                 _saveAsBtnRef.Foreground = dirty
                     ? new SolidColorBrush(Color.FromRgb(0xff, 0xa5, 0x00)) // orange = unsaved
-                    : (SolidColorBrush)FindResource("AccentGreen");
+                    : (SolidColorBrush)FindResource("AccentGold");
             }
         }
 
@@ -6141,13 +6141,13 @@ namespace KillerPDF
     // ============================================================
     internal static class KillerDialog
     {
-        private static readonly System.Windows.Media.Color _green     = System.Windows.Media.Color.FromRgb(0x4a, 0xde, 0x80);
+        private static readonly System.Windows.Media.Color _green     = System.Windows.Media.Color.FromRgb(0xc9, 0xa2, 0x27);
         private static readonly System.Windows.Media.Color _dark      = System.Windows.Media.Color.FromRgb(0x1a, 0x1a, 0x1a);
         private static readonly System.Windows.Media.Color _panel     = System.Windows.Media.Color.FromRgb(0x24, 0x24, 0x24);
         private static readonly System.Windows.Media.Color _text      = System.Windows.Media.Color.FromRgb(0xe0, 0xe0, 0xe0);
         private static readonly System.Windows.Media.Color _border    = System.Windows.Media.Color.FromRgb(0x33, 0x33, 0x33);
-        private static readonly System.Windows.Media.Color _greenDim  = System.Windows.Media.Color.FromRgb(0x22, 0x54, 0x3d);
-        private static readonly System.Windows.Media.Color _greenHov  = System.Windows.Media.Color.FromRgb(0x2d, 0x6a, 0x4f);
+        private static readonly System.Windows.Media.Color _greenDim  = System.Windows.Media.Color.FromRgb(0x2a, 0x1f, 0x05);
+        private static readonly System.Windows.Media.Color _greenHov  = System.Windows.Media.Color.FromRgb(0xb0, 0x8d, 0x26);
         private static readonly System.Windows.Media.Color _hover     = System.Windows.Media.Color.FromRgb(0x2e, 0x2e, 0x2e);
 
 #pragma warning disable IDE0060 // image intentionally kept for API parity with MessageBox; not yet rendered
@@ -6200,7 +6200,7 @@ namespace KillerPDF
                 Foreground = new SolidColorBrush(_green),
                 FontWeight = FontWeights.SemiBold,
                 FontSize   = 13,
-                FontFamily = new System.Windows.Media.FontFamily("Consolas")
+                FontFamily = new System.Windows.Media.FontFamily("Segoe UI")
             };
             root.Children.Add(titleBar);
 
