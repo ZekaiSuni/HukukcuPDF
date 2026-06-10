@@ -1,0 +1,38 @@
+# Build output
+bin/
+obj/
+*.user
+
+# Visual Studio
+.vs/
+*.suo
+
+# Publish
+publish/
+*.pubxml.user
+
+# Local notes / scratch
+*.odt
+
+# Cloudflare Wrangler
+.wrangler/
+
+# Old landing page / not used for HukukçuPDF release
+pdf-landing/
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+*.exe
+*.pdb
+*.zip
+
+# Test scripts and temporary artifacts
+run_*.ps1
+debug_*.ps1
+create_test_pdf.py
+screenshot.png
+screenshots/
+test_*.pdf
+HukukcuPDF_Gorevler.md
