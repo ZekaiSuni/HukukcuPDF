@@ -4,6 +4,26 @@
              xmlns:local="clr-namespace:KillerPDF"
              >
     <Application.Resources>
-         
+        <!-- ===================================================== -->
+        <!-- HukukçuPDF — MERKEZİ RENK PALETİ (tek kaynak)         -->
+        <!-- Tüm renkler artık burada. Tema değişikliği = burası.  -->
+        <!-- ===================================================== -->
+        <SolidColorBrush x:Key="BgDeepest"      Color="#0a1520"/>
+        <SolidColorBrush x:Key="BgDark"         Color="#0d1b2a"/>
+        <SolidColorBrush x:Key="BgPanel"        Color="#132238"/>
+        <SolidColorBrush x:Key="BgHover"        Color="#1a2e45"/>
+        <SolidColorBrush x:Key="BorderDim"      Color="#1e3a5f"/>
+        <SolidColorBrush x:Key="AccentGold"    Color="#c9a227"/>
+        <SolidColorBrush x:Key="AccentGoldDim" Color="#2a1f05"/>
+        <SolidColorBrush x:Key="AccentGoldHover" Color="#B08D26"/>
+        <SolidColorBrush x:Key="TextPrimary"    Color="#f0f0f0"/>
+        <SolidColorBrush x:Key="TextSecondary"  Color="#7a8fa6"/>
+        <SolidColorBrush x:Key="TextMuted"      Color="#6a6a6a"/>
+        <SolidColorBrush x:Key="DangerRed"      Color="#ef4444"/>
+        <SolidColorBrush x:Key="DangerDim"      Color="#2e1518"/>
+        <SolidColorBrush x:Key="BgWindow"       Color="#333333"/>
+        <SolidColorBrush x:Key="BgOverlayCard"  Color="#1e1e1e"/>
+        <SolidColorBrush x:Key="OverlayScrim"   Color="#BB000000"/>
+        <SolidColorBrush x:Key="AccentGoldGlass" Color="#55c9a227"/>
     </Application.Resources>
 </Application>
